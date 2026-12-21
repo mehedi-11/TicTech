@@ -1,0 +1,45 @@
+# Example Nginx configuration for TicTech (React Vite build + Node.js Express API)
+# Save to /etc/nginx/sites-available/tictech and symlink to /etc/nginx/sites-enabled/
+
+server {
+    listen 80;
+    server_name tictech.com.bd www.tictech.com.bd;
+
+    # Frontend static build
+    root /var/www/tictech/client/dist;
+    index index.html;
+
+    # Gzip compression
+    gzip on;
+    gzip_types text/plain text/css application/json application/javascript text/xml application/xml;
+
+    # Backend API proxy
+    location /api/ {
+        proxy_pass http://127.0.0.1:5000/api/;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        client_max_body_size 15M;
+    }
+
+    # Uploaded product images
+    location /uploads/ {
+        proxy_pass http://127.0.0.1:5000/uploads/;
+        expires 30d;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # Dynamic SEO sitemap
+    location = /sitemap.xml {
+        proxy_pass http://127.0.0.1:5000/sitemap.xml;
+    }
+
+    # SPA fallback for React Router
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}

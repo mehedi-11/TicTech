@@ -1,0 +1,128 @@
+{
+  "info": {
+    "name": "TicTech Electronics API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Public, Auth, and Review API collection for TicTech (Bangladesh Electronics E-Commerce)"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+        }
+      ]
+    },
+    {
+      "name": "Auth & OTP",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Rahim Ahmed\",\n  \"email\": \"rahim@example.com\",\n  \"phone\": \"01712345678\",\n  \"password\": \"Secret@123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Login (Email or BD Phone)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"01712345678\",\n  \"password\": \"Secret@123\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        {
+          "name": "Send Phone OTP",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"01712345678\",\n  \"purpose\": \"phone_verification\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/otp/send"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public Storefront",
+      "item": [
+        {
+          "name": "Home Page Data",
+          "request": { "method": "GET", "url": "{{baseUrl}}/home" }
+        },
+        {
+          "name": "Categories Tree",
+          "request": { "method": "GET", "url": "{{baseUrl}}/categories" }
+        },
+        {
+          "name": "Brands List",
+          "request": { "method": "GET", "url": "{{baseUrl}}/brands" }
+        },
+        {
+          "name": "Search Suggestions",
+          "request": { "method": "GET", "url": "{{baseUrl}}/search/suggestions?q=samsung" }
+        },
+        {
+          "name": "Products (Filtered & Sorted)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products?page=1&limit=12&category=mobile&minPrice=20000&maxPrice=150000&inStock=true&discount=true&sort=price_asc"
+          }
+        },
+        {
+          "name": "Product Detail by Slug",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products/samsung-galaxy-s24-ultra-5g"
+          }
+        },
+        {
+          "name": "List Product Reviews",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/products/samsung-galaxy-s24-ultra-5g/reviews?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Add Product Review (Auth Required)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 5,\n  \"comment\": \"Excellent flagship display and battery life.\"\n}"
+            },
+            "url": "{{baseUrl}}/products/samsung-galaxy-s24-ultra-5g/reviews"
+          }
+        }
+      ]
+    }
+  ]
+}
